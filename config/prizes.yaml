@@ -1,0 +1,24 @@
+# Prize values — NOT YET FINALIZED
+# Edit this file freely without touching code.
+# Values are free-play credits unless noted otherwise.
+
+prizes:
+  DAC_BIET:
+    label: "Đặc Biệt"
+    value: null        # TBD — suggested: monthly draw entry
+    description: "Three of a kind"
+
+  NHAT:
+    label: "Nhất"
+    value: null        # TBD
+    description: "Total 4 or 17"
+
+  NHI:
+    label: "Nhì"
+    value: null        # TBD
+    description: "Total 5-6 or 15-16"
+
+  KHUYEN_KHICH:
+    label: "Khuyến Khích"
+    value: null        # TBD — minimum prize, every player wins at least this
+    description: "Total 7-14"

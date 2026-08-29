@@ -1,0 +1,62 @@
+# Sic Bo Mini — example configuration
+# Copy this file to config.yaml and adjust for your environment.
+# config.yaml is gitignored; this file is committed.
+
+simulate: false
+
+# All writable data (DB, images) must go here — not on the UWF-protected system drive.
+data_dir: "D:/SicboData"
+
+prizes_file: "config/prizes.yaml"
+
+log_level: "INFO"
+
+web_host: "127.0.0.1"
+web_port: 8000
+
+vision:
+  camera_index: 0
+  capture_width: 1920
+  capture_height: 1080
+  capture_fps: 30
+
+  # ROI: region of the landing tray in pixels (x, y, width, height)
+  # Measure after physical setup and calibration.
+  roi_x: 600
+  roi_y: 200
+  roi_w: 720
+  roi_h: 680
+
+  # Frame-diff threshold to declare the scene stable
+  stability_threshold: 5.0
+  stability_duration_ms: 500
+
+  # Dice blob thresholds — ~6 px/mm, die is ~240px wide
+  min_dice_area_px: 40000
+  max_dice_area_px: 90000
+  min_dice_aspect: 0.75
+  max_dice_aspect: 1.33
+
+  # Pip blob thresholds — pip is ~48px diameter
+  min_pip_area_px: 1500
+  max_pip_area_px: 8000
+  min_pip_circularity: 0.60
+
+  # Require this many consecutive frames with the same reading
+  confirm_frames: 3
+
+  calibration_file: "config/calibration.npz"
+  fixtures_dir: "tests/fixtures"
+
+hardware:
+  # Serial port — never hardcode COM1 or /dev/ttyUSB0
+  serial_port: "COM1"
+  serial_baud: 115200
+  heartbeat_interval_s: 1.0
+  heartbeat_timeout_s: 3.0
+  max_reshake_count: 5
+
+database:
+  # Path relative to data_dir, or absolute
+  path: "sicbo.db"
+  image_retention_days: 90
